@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bazar Esotérico Ojo de Horus</title>
+<meta name="claude:search" content="Página de una tienda esotérica con veladoras, inciensos, lectura de cartas y terapias. Muestra catálogo, horarios y botones para preguntar por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee2;--ink:#16213f;--card:#fffaf0;--gold:#8a6414;--lapis:#1d3f8f;--on:#fff;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1830;--ink:#eee6d2;--card:#19244a;--gold:#e0b44c;--lapis:#e0b44c;--on:#0f1830;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1830;--ink:#eee6d2;--card:#19244a;--gold:#e0b44c;--lapis:#e0b44c;--on:#0f1830;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Nunito Sans",sans-serif}
+main,header,footer{max-width:860px;margin:auto;padding:24px}
+header{text-align:center}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.2;margin:.4em 0}
+h1{font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:1.8rem;color:var(--gold);margin-top:1.8em}
+svg{width:150px;color:var(--gold)}
+a{color:inherit}nav a{margin:0 10px;display:inline-block}
+.btn{display:inline-block;background:var(--lapis);color:var(--on);padding:11px 22px;border-radius:40px;text-decoration:none;font-weight:700;margin:8px 4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.c{background:var(--card);border-top:3px solid var(--gold);padding:16px}
+footer{text-align:center}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" role="img" aria-label="Ojo de Horus">
+<path d="M10 28Q55 2 108 24M12 40Q52 16 96 38Q58 58 12 40M52 50L48 76M62 49Q76 72 98 68Q108 60 96 58"/><circle cx="54" cy="37" r="9" fill="currentColor"/></svg>
+<h1>Bazar Esotérico Ojo de Horus</h1>
+<p>Veladoras, inciensos, lectura de cartas y terapias.</p>
+<a class="btn wa" data-m="Hola, quiero información">Escríbenos por WhatsApp</a>
+<nav><a href="#productos">Productos</a><a href="#servicios">Servicios</a><a href="#horarios">Horarios y redes</a></nav>
+</header>
+<main>
+<h2 id="productos">Productos</h2>
+<div class="g">
+<div class="c"><h3>Veladoras aromáticas y esotéricas</h3><p>Para ambientar tu hogar y acompañar tus intenciones.</p><a class="btn wa" data-m="Hola, quiero información sobre las veladoras">Preguntar por veladoras</a></div>
+<div class="c"><h3>Inciensos de vara</h3><p>San Judas, San Miguel Arcángel, Santa Muerte, Trascendental, Indio Americano y más.</p><a class="btn wa" data-m="Hola, quiero información sobre los inciensos de vara">Preguntar por inciensos</a></div>
+<div class="c"><h3>Inciensos hindúes</h3><p>Nuestra línea de aromas de la India.</p><a class="btn wa" data-m="Hola, quiero información sobre los inciensos hindúes">Preguntar por la línea hindú</a></div>
+</div>
+<h2 id="servicios">Servicios</h2>
+<div class="g" id="serv"></div>
+<h2 id="horarios">Horarios</h2>
+<div class="c"><p>Lunes a viernes: 9:00 a.m. a 8:00 p.m.<br>Sábado: 9:00 a.m. a 6:00 p.m.<br>Domingo: cerrado</p></div>
+<h2>Redes sociales</h2>
+<p id="redes"></p>
+</main>
+<footer><p>Las terapias son complementarias y no sustituyen la atención médica.</p></footer>
+<script>
+// CAMBIA ESTOS DATOS
+const WHATSAPP = ""; // ejemplo: "52" seguido de tus 10 dígitos
+const REDES = {Facebook:"", Instagram:"", TikTok:""}; // pega el enlace de cada perfil
+
+const S = {"Lectura de cartas":"Una consulta para reflexionar sobre tus dudas y caminos.","Auriculoterapia":"Terapia de estimulación en puntos de la oreja.","Acupuntura":"Terapia tradicional con agujas finas.","Masaje tradicional":"Un momento para relajar el cuerpo.","Limpia energética":"Ritual para renovar tu ánimo y tu espacio."};
+for (const [n,d] of Object.entries(S)) serv.insertAdjacentHTML("beforeend",`<div class="c"><h3>${n}</h3><p>${d}</p><a class="btn wa" data-m="Hola, quiero agendar: ${n}">Agendar cita</a></div>`);
+document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(a.dataset.m);a.target="_blank";a.rel="noopener"});
+for (const [n,u] of Object.entries(REDES)) {const e=document.createElement(u?"a":"span");e.className="btn";e.textContent=u?n:n+" (próximamente)";if(u){e.href=u;e.target="_blank";e.rel="noopener"}redes.append(e)}
+</script>
+</body>
+</html>
